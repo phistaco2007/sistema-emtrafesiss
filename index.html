@@ -51,6 +51,12 @@
   .ticket-box { background: #fffbeb; border: 1px dashed #d97706; padding: 16px; border-radius: 8px; font-family: monospace; white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
   .modal { background: #fff; border-radius: 12px; max-width: 480px; width: 100%; padding: 22px; }
+header { justify-content: center; position: relative; padding: 16px 24px; }
+  .user-controls { position: absolute; right: 24px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  nav { justify-content: center; }
+  .container { position: relative; }
+  .container::before { content: ""; position: fixed; inset: 0; background: url('logo.jpg') center/380px no-repeat; opacity: 0.06; pointer-events: none; z-index: 0; }
+  .card { position: relative; z-index: 1; background: rgba(255, 255, 255, 0.94); }
 </style>
 </head>
 <body>
@@ -65,17 +71,17 @@
   </div>
 </div><div id="app-screen" class="hidden">
   <header>
-    <div class="brand"><img src="logo.jpg" alt="Logo" style="height:36px;background:#fff;padding:2px 6px;border-radius:6px"> EMTRAFESIS <span>WEB POO</span></div>
-    <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+    <div class="brand" style="font-size:24px"><img src="logo.jpg" alt="Logo" style="height:48px;background:#fff;padding:3px 8px;border-radius:8px"> EMTRAFESIS</div>
+    <div class="user-controls">
       <span id="user-badge">Vendedor: VEND_01</span>
       <button class="btn btn-danger btn-sm" onclick="cerrarSesion()">Salir</button>
     </div>
   </header>
   <nav>
-    <button class="tab-btn active" onclick="cambiarTab('venta', this)">🎫 Venta de Pasajes</button>
-    <button class="tab-btn" onclick="cambiarTab('gestion', this)">📋 Gestión y Manifiesto</button>
-    <button class="tab-btn" onclick="cambiarTab('clientes', this)">👥 Clientes</button>
-    <button class="tab-btn" onclick="cambiarTab('caja', this)">💰 Cierre de Caja</button>
+    <button class="tab-btn active" onclick="cambiarTab('venta', this)">VENTA DE PASAJES</button>
+    <button class="tab-btn" onclick="cambiarTab('gestion', this)">GESTIÓN Y MANIFIESTO</button>
+    <button class="tab-btn" onclick="cambiarTab('clientes', this)">CLIENTES</button>
+    <button class="tab-btn" onclick="cambiarTab('caja', this)">CIERRE DE CAJA</button>
   </nav>
   <div class="container">
     <div id="tab-venta" class="grid-2">
